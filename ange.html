@@ -1,0 +1,206 @@
+<angela html>
+<html>
+<head>
+<title>For Angela 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+  font-family: 'Poppins', sans-serif;
+  overflow: visible;
+}
+
+/* CARD */
+.card {
+  background: white;
+  width: 600px;       /* malapad na card */
+  max-width: 90%;
+  border-radius: 25px;
+  padding: 50px;
+  text-align: left;   /* readable text */
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+/* LETTER */
+#letter {
+  display: none;      /* initially hidden */
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  word-wrap: break-word;
+  max-height: 400px;
+  overflow-y: auto;   /* scrollable kung mahaba */
+}
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 16px;
+  background: linear-gradient(45deg, #ff4d88, #ff80aa);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.05);
+}
+
+/* HEADINGS */
+h2 {
+  font-family: 'Pacifico', cursive;
+  color: #ff4d88;
+}
+
+/* INPUT */
+input {
+  padding: 8px;
+  border-radius: 15px;
+  border: 1px solid #ccc;
+}
+
+/* ENVELOPE FLAP */
+#flap {
+  width: 600px;
+  max-width: 90%;
+  height: 50px;
+  background: linear-gradient(45deg, #ff4d88, #ff80aa);
+  position: absolute;
+  top: -50px;
+  left: 0;
+  border-radius: 25px 25px 0 0;
+  transform-origin: top;
+  transform: rotateX(0deg);
+  transition: transform 1s ease;
+  z-index: 2;
+}
+#flap.open {
+  transform: rotateX(-180deg);
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  bottom: -50px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* PETALS */
+.petal {
+  position: absolute;
+  top: -50px;
+  font-size: 24px;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* LETTER SHOW */
+#letter.show {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="heart" style="left:10%;"><img src="heart1.png" width="35px"></div>
+<div class="heart" style="left:25%;"><img src="heart2.png" width="20px"></div>
+<div class="heart" style="left:40%;"><img src="heart3.png" width="28px"></div>
+<div class="heart" style="left:60%;"><img src="heart4.png" width="40px"></div>
+<div class="heart" style="left:75%;"><img src="heart1.png" width="25px"></div>
+<div class="heart" style="left:90%;"><img src="heart2.png" width="30px"></div>
+
+<!-- ENVELOPE FLAP -->
+<div id="flap"></div>
+
+<!-- CARD -->
+<div class="card">
+
+  <h2>HAPPY HEART'S MONTH Angela 💕</h2>
+  <p>Enter our secret word ✨</p>
+  <input type="text" id="passwordInput" placeholder="Angela">
+  <br>
+  <button onclick="checkPassword()">Open 💌</button>
+
+  <!-- LETTER -->
+  <div id="letter">
+<p>Kahit di na tayo nagkikita bestie ko padin kayo hahahhaa, sobrang memorable ng highschool day ko kasama ka kahit 1 year lang yun.</p>
+<p>Ngayon college super busy na natin kaya di na tayo nkakapagkita kahit same same lang naman tayong nasa Bataan.</p>
+<p>Sana kayanin mo lahat ng struggles sa buhay, sa school sa lovelife mo.</p>
+<p>Pwede magrest pero wag susuki ah stay strong sayo lagi.</p>
+<p>Pwedeng umiyak magrant, nandito lang naman ako if may problem ka.</p>
+<p>Super thankful ako ng nakilala kita, sobrang bait mo.</p>
+<p>Sana matupad mo mga pangarap mo hahhahah.</p>
+<p>Pumasa sana lagi sa exam pag bumagsak ok lang yan bawi nalang ulit, pero alam ko lagi ka pasado nyan.</p>
+<p>Sa OJT mo lagi ka magiingat and galingan mo future RN.</p>
+<p>Sa lovelife mo kamusta na kaya sana maging kayo, maging healthy sana relationship niyo.</p>
+<p>Also sa family mo sana ok kayo di man palagi kasi normal na minsan nagaaway talaga.</p>
+<p>Take care of yourself always ah gagala pa tayo soon, sana complete tayo nakakamiss kayo.</p>
+<p>Kahit iba't iba na yung path natin, hope someday na magkikita kita tayo kahit 1 time.</p>
+<p>Happy valentines day ulit, more blessing to come, stay healthy and safe always, God bless.</p>
+<p>Promise ah na lagi mong kakayanin lahat kahit gano pa kabigat ...</p>
+<p>- ADY</p>
+  </div>
+</div>
+
+<script>
+/* FALLING PETALS */
+for(let i=0;i<20;i++){
+  let petal = document.createElement("div");
+  petal.className = "petal";
+  petal.innerHTML = "🌸";
+  petal.style.left = Math.random()*100 + "vw";
+  petal.style.animationDuration = (5+Math.random()*5) + "s";
+  document.body.appendChild(petal);
+}
+
+/* PASSWORD CHECK */
+function checkPassword() {
+  let input = document.getElementById("passwordInput").value.trim();
+  if(input.toLowerCase() === "angela"){
+    document.getElementById("letter").classList.add("show");
+    document.getElementById("flap").classList.add("open");
+
+    /* CONFETTI */
+    for(let i=0;i<20;i++){
+      let confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.innerHTML = "🎉";
+      confetti.style.left = Math.random()*100 + "vw";
+      confetti.style.top = "40vh";
+      document.body.appendChild(confetti);
+      setTimeout(()=>confetti.remove(),2000);
+    }
+
+  } else {
+    alert("Wrong password 😭");
+  }
+}
+</script>
+
+</body>
+</html>
